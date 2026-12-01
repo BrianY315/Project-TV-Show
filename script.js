@@ -119,6 +119,17 @@ function renderEpisodesWithSearch(allEpisodes) {
 			list.append(createEpisodeCard(episode));
 		}
 	}
+
+	const {label: searchLabel, input: searchInput} = createSearchInput(
+		(query) => {
+			const matches = filterEpisodesByQuery(allEpisodes, query);
+			renderEpisodes(matches, allEpisodes.length);
+		},
+	);
+
+	controls.append(searchLabel, searchInput, count);
+	rootElem.append(controls, list);
+	renderEpisodes(allEpisodes, allEpisodes.length);
 }
 
 window.onload = setup;
