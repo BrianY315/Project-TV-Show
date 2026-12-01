@@ -93,7 +93,15 @@ function makePageForEpisodes(episodeList) {
 	searchInput.type = "search";
 	searchLabel.append(searchInput);
 
-	controls.append(searchLabel);
+	const selectLabel = document.createElement("label");
+	selectLabel.textContent = "Jump to episode";
+	const episodeSelect = document.createElement("select");
+	const placeholder = document.createElement("option");
+	placeholder.value = "";
+	placeholder.textContent = "Choose an episode";
+	episodeSelect.append(placeholder);
+	selectLabel.append(episodeSelect);
+	controls.append(searchLabel, selectLabel);
 	header.append(title, controls, count);
 
 	const episodesList = document.createElement("section");
@@ -102,6 +110,10 @@ function makePageForEpisodes(episodeList) {
 
 	const episodes = episodeList.map((episode) => {
 		const card = createEpisodeCard(episode);
+		const option = document.createElement("option");
+		option.value = String(episode.id);
+		option.textContent = `${formatEpisodeCode(episode.season, episode.number)} - ${episode.name}`;
+		episodeSelect.append(option);
 		episodesList.append(card);
 		return {
 			episode,
@@ -121,6 +133,14 @@ function makePageForEpisodes(episodeList) {
 	}
 
 	searchInput.addEventListener("input", updateSearch);
+	episodeSelect.addEventListener("change", () => {
+		const selected = episodes.find(({ episode }) => String(episode.id) === episodeSelect.value);
+		if (!selected) return;
+		searchInput.value = "";
+		updateSearch();
+		selected.card.scrollIntoView();
+		episodeSelect.value = "";
+	});
 
 	rootElem.append(header, episodesList, createAttributionFooter());
 }
