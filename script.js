@@ -160,4 +160,21 @@ function createEpisodeSelect(allEpisodes, onSelect) {
 	return {label, select};
 }
 
+const {label: selectLabel, select} = createEpisodeSelect(
+	allEpisodes,
+	(code) => {
+		if (!code) {
+			return;
+		}
+		if (searchInput.value) {
+			searchInput.value = "";
+			renderEpisodes(allEpisodes, allEpisodes.length);
+		}
+		const target = document.getElementById(code);
+		if (target) {
+			target.scrollIntoView({behavior: "smooth", block: "start"});
+		}
+	},
+);
+
 window.onload = setup;
