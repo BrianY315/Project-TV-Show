@@ -19,6 +19,11 @@ function getPlainSummary(summaryHtml) {
 	return (container.textContent || "").trim();
 }
 
+function matchesEpisodeSearch(name, summary, searchTerm) {
+	const search = searchTerm.toLowerCase();
+	return name.toLowerCase().includes(search) || summary.toLowerCase().includes(search);
+}
+
 function createEpisodeCard(episode) {
 	const card = document.createElement("article");
 	card.className = "episode-card";
@@ -76,16 +81,46 @@ function makePageForEpisodes(episodeList) {
 	title.textContent = "TV Show Episodes";
 
 	const count = document.createElement("p");
+	count.setAttribute("role", "status");
 	count.textContent = `Displaying ${episodeList.length} episode(s)`;
-	header.append(title, count);
+
+	const controls = document.createElement("div");
+	controls.className = "episode-controls";
+
+	const searchLabel = document.createElement("label");
+	searchLabel.textContent = "Search episodes";
+	const searchInput = document.createElement("input");
+	searchInput.type = "search";
+	searchLabel.append(searchInput);
+
+	controls.append(searchLabel);
+	header.append(title, controls, count);
 
 	const episodesList = document.createElement("section");
 	episodesList.className = "episodes-list";
 	episodesList.setAttribute("aria-label", "Episodes");
 
-	for (const episode of episodeList) {
-		episodesList.append(createEpisodeCard(episode));
+	const episodes = episodeList.map((episode) => {
+		const card = createEpisodeCard(episode);
+		episodesList.append(card);
+		return {
+			episode,
+			card,
+			summary: episode.summary ? getPlainSummary(episode.summary) : "",
+		};
+	});
+
+	function updateSearch() {
+		let matchingCount = 0;
+		for (const { episode, card, summary } of episodes) {
+			const matches = matchesEpisodeSearch(episode.name, summary, searchInput.value);
+			card.hidden = !matches;
+			if (matches) matchingCount++;
+		}
+		count.textContent = `Displaying ${matchingCount} of ${episodes.length} episode(s)`;
 	}
+
+	searchInput.addEventListener("input", updateSearch);
 
 	rootElem.append(header, episodesList, createAttributionFooter());
 }
