@@ -36,3 +36,9 @@ async function setup() {
 		);
 	}
 }
+
+function formatEpisodeCode(season, episodeNumber) {
+	const paddedSeason = String(season).padStart(2, "0");
+	const paddedEpisode = String(episodeNumber).padStart(2, "0");
+	return `S${paddedSeason}E${paddedEpisode}`;
+}
