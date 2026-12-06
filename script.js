@@ -12,3 +12,11 @@ function renderStatusMessage(rootElem, message, isError = false) {
 
 	rootElem.append(status);
 }
+
+async function fetchEpisodes() {
+	const response = await fetch(EPISODES_API_URL);
+	if (!response.ok) {
+		throw new Error(`HTTP error ${response.status}`);
+	}
+	return response.json();
+}
