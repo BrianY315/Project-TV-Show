@@ -158,3 +158,32 @@ function makePageForEpisodes(episodeList) {
 		};
 	});
 
+	function updateSearch() {
+		let matchingCount = 0;
+		for (const {episode, card, summary} of episodes) {
+			const matches = matchesEpisodeSearch(
+				episode.name,
+				summary,
+				searchInput.value,
+			);
+			card.hidden = !matches;
+			if (matches) matchingCount++;
+		}
+		count.textContent = `Displaying ${matchingCount} of ${episodes.length} episode(s)`;
+	}
+
+	searchInput.addEventListener("input", updateSearch);
+	episodeSelect.addEventListener("change", () => {
+		const selected = episodes.find(
+			({episode}) => String(episode.id) === episodeSelect.value,
+		);
+		if (!selected) return;
+		searchInput.value = "";
+		updateSearch();
+		selected.card.scrollIntoView();
+		episodeSelect.value = "";
+	});
+
+	rootElem.append(header, episodesList, createAttributionFooter());
+}
+window.onload = setup;
