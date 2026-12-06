@@ -107,3 +107,54 @@ function createAttributionFooter() {
 	footer.append(text);
 	return footer;
 }
+
+function makePageForEpisodes(episodeList) {
+	const rootElem = document.getElementById("root");
+	rootElem.replaceChildren();
+
+	const header = document.createElement("header");
+	const title = document.createElement("h1");
+	title.textContent = "TV Show Episodes";
+
+	const count = document.createElement("p");
+	count.setAttribute("role", "status");
+	count.textContent = `Displaying ${episodeList.length} episode(s)`;
+
+	const controls = document.createElement("div");
+	controls.className = "episode-controls";
+
+	const searchLabel = document.createElement("label");
+	searchLabel.textContent = "Search episodes";
+	const searchInput = document.createElement("input");
+	searchInput.type = "search";
+	searchLabel.append(searchInput);
+
+	const selectLabel = document.createElement("label");
+	selectLabel.textContent = "Jump to episode";
+	const episodeSelect = document.createElement("select");
+	const placeholder = document.createElement("option");
+	placeholder.value = "";
+	placeholder.textContent = "Choose an episode";
+	episodeSelect.append(placeholder);
+	selectLabel.append(episodeSelect);
+	controls.append(searchLabel, selectLabel);
+	header.append(title, controls, count);
+
+	const episodesList = document.createElement("section");
+	episodesList.className = "episodes-list";
+	episodesList.setAttribute("aria-label", "Episodes");
+
+	const episodes = episodeList.map((episode) => {
+		const card = createEpisodeCard(episode);
+		const option = document.createElement("option");
+		option.value = String(episode.id);
+		option.textContent = `${formatEpisodeCode(episode.season, episode.number)} - ${episode.name}`;
+		episodeSelect.append(option);
+		episodesList.append(card);
+		return {
+			episode,
+			card,
+			summary: episode.summary ? getPlainSummary(episode.summary) : "",
+		};
+	});
+}
