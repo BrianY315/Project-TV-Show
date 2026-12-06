@@ -51,3 +51,11 @@ function getPlainSummary(summaryHtml) {
 	container.innerHTML = summaryHtml;
 	return (container.textContent || "").trim();
 }
+
+function matchesEpisodeSearch(name, summary, searchTerm) {
+	const search = searchTerm.toLowerCase();
+	return (
+		name.toLowerCase().includes(search) ||
+		summary.toLowerCase().includes(search)
+	);
+}
