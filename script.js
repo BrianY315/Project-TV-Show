@@ -89,3 +89,21 @@ function createEpisodeCard(episode) {
 	card.append(summary);
 	return card;
 }
+
+function createAttributionFooter() {
+	const footer = document.createElement("footer");
+	footer.className = "attribution-footer";
+
+	const text = document.createElement("p");
+	text.append("Data originally came from ");
+
+	const link = document.createElement("a");
+	link.href = "https://www.tvmaze.com/";
+	link.textContent = "TVMaze.com";
+	link.target = "_blank";
+	link.rel = "noopener noreferrer";
+
+	text.append(link, ".");
+	footer.append(text);
+	return footer;
+}
