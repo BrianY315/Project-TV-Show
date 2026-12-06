@@ -20,3 +20,19 @@ async function fetchEpisodes() {
 	}
 	return response.json();
 }
+
+async function setup() {
+	const rootElem = document.getElementById("root");
+	renderStatusMessage(rootElem, "Loading episodes, please wait...");
+
+	try {
+		const allEpisodes = await fetchEpisodes();
+		makePageForEpisodes(allEpisodes);
+	} catch (error) {
+		renderStatusMessage(
+			rootElem,
+			"Sorry, we couldn't load the episodes from TVMaze right now. Please refresh the page and try again.",
+			true,
+		);
+	}
+}
